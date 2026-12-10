@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { ComponentType, SVGProps } from 'react'
+import { HeroBrowser } from '@/components/hero-browser'
 import {
   ArrowDownIcon,
   ArrowRightIcon,
@@ -18,6 +19,7 @@ import { copyrightYear } from '@/lib/site'
 import {
   getTotalPageCount,
   getWorkshopPageCount,
+  getWorkshopQuickLinks,
   githubOrgUrl,
   siteRepoUrl,
   workshops,
@@ -147,24 +149,39 @@ const readingSteps = [
 export function HomePage() {
   const totalPages = getTotalPageCount()
 
+  const heroGroups = [
+    { key: 'all', label: 'All', count: totalPages },
+    ...workshops.map((workshop) => ({
+      key: workshop.shortTitle,
+      label: workshop.shortTitle,
+      count: getWorkshopPageCount(workshop),
+    })),
+  ]
+
+  const heroLinks = workshops.flatMap((workshop) =>
+    getWorkshopQuickLinks(workshop).map((link) => ({ ...link, group: workshop.shortTitle })),
+  )
+
   return (
     <>
-      <section
-        id="main-content"
-        className="flex items-center border-b px-4 py-16 sm:px-6 sm:py-24 lg:min-h-[calc(100svh-3.5rem)] lg:py-16"
-      >
-        <div className="home-enter mx-auto w-full max-w-3xl text-center">
-          <p className="inline-block rounded-full border px-3 py-1 text-xs font-medium tracking-wide text-fd-muted-foreground uppercase">
+      <section id="main-content" className="relative isolate overflow-hidden border-b">
+        <div aria-hidden className="hero-grid absolute inset-0 -z-10" />
+        <div aria-hidden className="hero-glow pointer-events-none absolute inset-0 -z-10" />
+
+        <div className="home-enter mx-auto w-full max-w-4xl px-4 pt-16 pb-10 text-center sm:px-6 sm:pt-24">
+          <p className="inline-flex items-center gap-2 rounded-full border bg-fd-card/60 px-3 py-1 text-xs font-medium text-fd-muted-foreground backdrop-blur">
+            <span aria-hidden className="size-1.5 rounded-full bg-fd-success" />
             Open workshop materials
           </p>
 
-          <h1 className="mt-6 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
-            Coding and AI workshops for students and teachers
+          <h1 className="mt-7 text-4xl font-medium tracking-[-0.03em] text-balance sm:text-6xl">
+            <span className="block">Coding and AI workshops</span>
+            <span className="block text-fd-muted-foreground">for students and teachers</span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-fd-muted-foreground sm:text-lg">
-            Big Null publishes the notes, slides and code from its workshops. Read them in
-            order, reuse them in your own classes, and state the source when you do.
+          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-balance text-fd-muted-foreground sm:text-lg">
+            Big Null publishes the notes, slides and code from its workshops. Read them in order,
+            reuse them in your own classes, and state the source when you do.
           </p>
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
@@ -183,9 +200,13 @@ export function HomePage() {
             </a>
           </div>
 
-          <p className="mt-8 text-sm text-fd-muted-foreground">
+          <p className="mt-6 text-sm text-fd-muted-foreground">
             {workshops.length} workshops · {totalPages} pages · Free to reuse with attribution
           </p>
+        </div>
+
+        <div className="home-enter mx-auto w-full max-w-3xl px-4 pb-16 sm:px-6 sm:pb-20">
+          <HeroBrowser groups={heroGroups} links={heroLinks} />
         </div>
       </section>
 

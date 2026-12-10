@@ -1,0 +1,631 @@
+---
+title: Lecture 1 - 文字與程式碼生成的基礎提示詞
+sidebarTitle: Lecture 01 Chinese
+description: 文字與程式碼生成的基礎提示詞
+---
+
+# 圖像生成技術
+
+講課 1 - 文字與程式碼生成的基礎提示詞
+
+
+## 向自己與 LLM 問一個問題
+
+```md
+如果我的藍牙耳機壞了，去醫院要看牙科還是耳鼻喉科？
+
+If my Bluetooth earphones are broken, should I go 
+to the dentist or the ENT (Ear, Nose, Throat) doctor?
+```
+
+對人類來說這是個奇怪的提問，但 LLM 的表現如何？
+
+> 參考: COIG-CQIA: Quality is All You Need for Chinese Instruction Fine-tuning (2024)
+
+
+
+### GPT 3.5 的回答 🤷‍♀️
+
+If your Bluetooth earphones are broken, you should seek consultation from an ear, nose, and throat (ENT) specialist. Dentists primarily deal with teeth and oral health issues and do not have expertise in ear problems. An ENT specialist is specialized in treating issues related to the ears, nose, and throat, so they can help diagnose and treat problems related to Bluetooth earphones.
+
+### GPT 4-o 的回答 🙆‍♂️
+
+If your Bluetooth earphones are broken, it is a device issue and usually not related to medical conditions. If wearing earphones causes discomfort such as ear pain, ringing in the ears, or hearing loss, you should see an ear, nose, and throat specialist. If prolonged use of earphones causes discomfort in the jaw or teeth, you may consider seeing a dentist.
+
+However, if it is just the earphones that are broken, it is recommended to address the device repair issue directly.
+
+### COIG-CQIA: Quality is All You Need for Chinese Instruction Fine-tuning (2024)
+
+近期研究中有趣的發現與數據。一個中文的 `Ruozhiba (弱智吧) (Stupid Forum)` 資料集，竟然成為提升中文 LLM 表現的最佳中文訓練提示集。
+
+https://arxiv.org/html/2403.18058v1
+https://huggingface.co/datasets/LooksJuicy/ruozhiba
+
+
+
+## ChatGPT 的普及情況 (2024)
+
+![w:600 center](./images/chrome_5LIGHyxG49.png)
+
+![w:700 center](./images/chrome_3tYVV5dkuZ.png)
+
+![w:700 center](./images/chrome_AIfxwQJvSs.png)
+
+> 參考: https://bfi.uchicago.edu/insights/the-adoption-of-chatgpt/
+
+
+## 人人都在使用 GPT 模型
+
+我們日常生活中早已使用大量 LLM 產品（CityU ChatGPT、Poe、OpenAI GPT）。
+但實際上，LLM 為什麼能理解我們輸入的提示詞？
+
+![w:900 center](./images/chrome_z45sVsQmSJ.png)
+
+
+
+## GPT 架構概覽
+
+![w:900 center](./images/chrome_ERXtoxYDnP.png)
+
+> 參考: GPoeT-2: A GPT-2 Based Poem Generator
+
+
+![w:700 center](./images/chrome_m7XpSepNqG.png)
+
+> 參考: FLUID-GPT Efficient Predictions of Particle Trajectories and Erosion
+
+### 分詞與學習 (Tokenization and Learning)
+
+
+![w:750 center](./images/chrome_zgOlJQv45z.png)
+
+> 參考: https://www.youtube.com/watch?app=desktop&v=V8qrVleGY5U
+
+### 示範（LLM 視覺化）
+
+URL: https://bbycroft.net/llm
+
+LLM 透過數學模式（深度學習）從我們的資料中學習
+
+![w:750 center](./images/chrome_rT0l34q2Nl.png)
+
+> 參考: https://huyenchip.com/2023/05/02/rlhf.html
+
+
+
+## 可用的 LLM
+
+![w:800 center](./images/chrome_EYhPxw5MAm.png)
+
+https://artificialanalysis.ai/leaderboards/models
+
+![w:1000 center](./images/chrome_80J3FH5CeD.png)
+
+### 可用的 LLM Playground
+
+- Vercel AI
+https://sdk.vercel.ai/playground
+
+- Github Models (Beta)
+https://github.com/marketplace/models
+
+- Replicate 
+https://replicate.com/explore
+
+以及更多……
+
+
+## 提示詞技巧可以很多
+
+- Zero-Shot（零樣本）
+- Few-Shot（少樣本）
+- Chain-of-Thought (CoT)（思維鏈）
+- Prompt Chaining（提示鏈）
+- System prompt（系統提示）
+- LoRA finetune（LoRA 微調）
+- Temperacture（溫度）
+- Model selection / self-hosting（模型選擇／自行架設）
+- 以及更多……
+
+
+**1. Zero-Shot（零樣本）**  
+不提供範例，直接提問
+
+**2. Few-Shot（少樣本）**    
+提供少量範例作參考
+
+**3. Chain-of-Thought (CoT)（思維鏈）**   
+提供成組的問答以得出結果
+
+**4. Prompt Chaining（提示鏈）**  
+基於先前的提示，再問另一個問題
+
+
+### 1. Zero-Shot 提示（零樣本）
+
+不提供任何範例，直接提問，沒有任何參考或背景說明。
+
+```md
+Could you please help me generate a 450-word story about a three-year-old boy
+going to school by bus?
+```
+
+```md
+Why is the sky blue in color?
+```
+
+
+### 2. Few-Shot 提示（少樣本）
+
+提供少量範例作參考，並依循其模式。
+
+```md
+apple: fruit
+orange: fruit
+zucchini: vegetable
+tomato:
+
+Complete this list
+```
+
+範例：
+
+`Input`
+```md
+Follow the pattern and answer the questions
+
+I go to school by bus // bus
+The train is arriving // train
+I have to buy a car for me // car
+Please take me to a mini-bus //
+```
+
+`Output`
+```md
+Question: Please take me to a mini-bus.
+Answer: mini-bus.
+```
+
+
+
+### 3. Chain-of-Thought (CoT)（思維鏈）
+
+某些 LLM 模型在沒有 CoT 下的表現
+
+```md
+I baked 15 muffins. I ate 2 muffins and gave 5 muffins to a neighbor. 
+My partner then bought 6 more muffins and ate 2. 
+How many muffins do we now have?
+```
+
+```md
+Result: 
+The total number of muffins now is 21
+# Wrong answer, it should be 12.
+```
+
+> https://huggingface.co/docs/transformers/tasks/prompting##reasoning
+
+
+（錯誤答案，正確應為 12。）
+
+引導模型產生中間的推理步驟，從而改善複雜推理任務的結果。
+
+```md
+Let's go through this step-by-step:
+1. You start with 15 muffins.
+2. You eat 2 muffins, leaving you with 13 muffins.
+3. You give 5 muffins to your neighbor, leaving you with 8 muffins.
+4. Your partner buys 6 more muffins, bringing the total number of muffins to 14.
+5. Your partner eats 2 muffins, leaving you with 12 muffins.
+Therefore, you now have 12 muffins.
+```
+
+也就是說，LLM 執行 `推理任務 (reasoning task)` 的表現並不好；因此你需要提供逐步指示，才能得到正確答案。
+
+
+
+
+### 4. Prompt Chaining（提示鏈）
+
+基於先前的提示，再問另一個問題。
+
+用途：
+- 文件問答的串接 (Document QA)
+- 針對不同功能的程式碼修改
+- 就內容提出問題
+
+
+
+
+### 為程式碼而寫的提示
+
+分析以下提示：（這條提示包含哪些元素？）
+
+```md
+You are a professional Python developer.
+Help to write a calculator that computes a string list of student birthday lists
+and outputs the actual age of each student.
+Please follow the following coding format
+and modify the code starting from the line “// Add codes below”
+and add comments to your output.
+The code should be under 110 lines
+and no other external pip library used.
+Also please provide an input string list for the code.
+
+"""
+def calculates_student_ages(student_age_ls: list[string]) -> list[int]:
+  // Add codes below
+"""
+```
+
+
+
+
+### 為程式碼而寫的提示
+我們可以把這條提示拆成幾個面向。
+
+1. 角色 (Role) 
+2. 動作與目標語言 (Actions and desire languages)
+3. 目的 (Aims) 
+4. 輸入 (Input) 
+5. 輸出 (Output) 
+6. 回饋／註解 (Feedback / comments) 
+7. 為 few-shot 提示提供足夠的範例
+
+
+
+## 為程式碼而寫的提示
+
+#### 1. 角色 
+LLM 正在扮演誰？
+（例如專業 C++ 程式設計師？初級開發者？還是一個 Python 主控台？）
+
+#### 2. 動作與目標語言 
+需要寫什麼、目標是什麼、背景是什麼？
+
+#### 3. 目的 
+最終結果會是什麼？
+
+
+#### 4. 輸入 
+預期哪些輸入參數？
+（例如輸入一個薪資數字、一串學生姓名？）
+
+#### 5. 輸出 
+從格式到輸出參數
+（例如 JSON 格式的學生名單、一個總金額數字、寫入作業系統的 CSV 檔案？）
+
+
+#### 6. 回饋／註解 
+向 LLM 提出具體要求
+（例如為程式碼加入註解、執行產生的程式碼、程式碼在 100 行以內、使用易於理解的語法）
+
+#### 7. 為 few-shot 提示提供足夠的範例
+（例如提供 JSON 格式範例，或給出一個可填空的程式結構）
+
+
+
+## 程式碼提示研究案例 💻 
+
+1. 專業 Python 開發者
+2. 計算學生生日列表字串的計算器
+3. 輸出每位學生的實際年齡
+4. `student_age_ls: list[string]`
+5. `list[int]`
+6. 110 行以內，且不使用其他外部 pip 函式庫。另外請為程式碼提供一組輸入字串列表。
+7. 請依循以下程式格式
+
+
+閱讀以下提示，猜猜它是否能達到預期的結果。
+
+### 提示：香港稅務計算器（Chat-GPT 3.5）
+
+```md
+Act as a professional Python programmer.
+Please write the code to generate Hong Kong taxes in 2022.
+Please accept an input of my monthly salary,
+and output the total amount of taxes that I need to pay in that year.
+After writing it, execute the code and add comments on proper code sections.
+```
+
+### 提示檢查表：
+
+1. 語言: `Python`
+2. 協助角色: `Professional`
+3. 目標: `Tax cal`
+4. 輸入: `My income`
+5. 輸出: `Tax to pay`
+6. 額外要求: `Comments`
+
+結果：
+
+```python
+def calculate_hong_kong_tax(monthly_salary):
+    ## Calculate the annual salary
+    annual_salary = monthly_salary * 12
+    
+    ## Define the tax brackets and corresponding rates
+    tax_brackets = [50000, 100000, 150000, 200000]
+    tax_rates = [0.02, 0.06, 0.10, 0.14, 0.17]
+    
+    ## Initialize tax amount to 0
+    tax_amount = 0
+    
+    ## Calculate tax based on the progressive tax system
+    if annual_salary <= tax_brackets[0]:
+        tax_amount = annual_salary * tax_rates[0]
+    elif annual_salary <= tax_brackets[1]:
+        tax_amount = (tax_brackets[0] * tax_rates[0] +
+                     (annual_salary - tax_brackets[0]) * tax_rates[1])
+    elif annual_salary <= tax_brackets[2]:
+        tax_amount = (tax_brackets[0] * tax_rates[0] +
+                     (tax_brackets[1] - tax_brackets[0]) * tax_rates[1] +
+                     (annual_salary - tax_brackets[1]) * tax_rates[2])
+    elif annual_salary <= tax_brackets[3]:
+        tax_amount = (tax_brackets[0] * tax_rates[0] +
+                     (tax_brackets[1] - tax_brackets[0]) * tax_rates[1] +
+                     (tax_brackets[2] - tax_brackets[1]) * tax_rates[2] +
+                     (annual_salary - tax_brackets[2]) * tax_rates[3])
+    else:
+        tax_amount = (tax_brackets[0] * tax_rates[0] +
+                     (tax_brackets[1] - tax_brackets[0]) * tax_rates[1] +
+                     (tax_brackets[2] - tax_brackets[1]) * tax_rates[2] +
+                     (tax_brackets[3] - tax_brackets[2]) * tax_rates[3] +
+                     (annual_salary - tax_brackets[3]) * tax_rates[4])
+    
+    return tax_amount
+
+## Example usage:
+monthly_salary = 30000  ## Input: Monthly salary
+tax_amount = calculate_hong_kong_tax(monthly_salary)
+tax_amount
+```
+
+
+月薪 30,000 港元的 Python 結果
+
+```python
+print(calculate_hong_kong_tax(30000))
+## 43200.0
+```
+
+= `43200.0 HKD`
+
+實際結果 = `20760.00 HKD`
+
+> 這條提示出了什麼問題？
+
+![w:600 bg right:50%](./images/chrome_AszokQKXRZ.png)
+
+
+你能看出缺少了哪些因素嗎？
+
+```md
+Act as a professional Python programmer.
+Please write the code to generate Hong Kong taxes in 2022.
+Please accept an input of my monthly salary,
+and output the total amount of taxes that I need to pay in that year.
+After writing it, execute the code
+and add comments on proper code sections.
+```
+
+提示中缺少了什麼因素？
+如果你熟悉稅制，也許就能看出來。
+
+
+Act as a professional Python programmer. Please write the code to generate Hong Kong taxes in 2022 for `single person with tax exemption`. Please accept an input of my monthly salary, and output the total amount of taxes that I need to pay in that year. After writing it, execute the code and add comments on proper code sections.
+
+
+- 缺少什麼因素？
+**缺少免稅額（Tax exemption）的計算**
+
+- 細節不足以產生正確的程式碼。
+**你需要在提示中提供完整的細節**
+
+
+```python
+def calculate_hong_kong_tax_with_exemption(monthly_salary):
+    ## Calculate the annual salary
+    annual_salary = monthly_salary * 12
+    
+    ## Subtract the basic allowance for a single person
+    taxable_income = max(0, annual_salary - 132000)
+    
+    ## Define the tax brackets and corresponding rates
+    tax_brackets = [50000, 100000, 150000, 200000]
+    tax_rates = [0.02, 0.06, 0.10, 0.14, 0.17]
+    
+    ## Initialize tax amount to 0
+    tax_amount = 0
+    
+    ## Calculate tax based on the progressive tax system
+    if taxable_income <= tax_brackets[0]:
+        tax_amount = taxable_income * tax_rates[0]
+    elif taxable_income <= tax_brackets[1]:
+        tax_amount = (tax_brackets[0] * tax_rates[0] +
+                     (taxable_income - tax_brackets[0]) * tax_rates[1])
+    elif taxable_income <= tax_brackets[2]:
+        tax_amount = (tax_brackets[0] * tax_rates[0] +
+                     (tax_brackets[1] - tax_brackets[0]) * tax_rates[1] +
+                     (taxable_income - tax_brackets[1]) * tax_rates[2])
+    elif taxable_income <= tax_brackets[3]:
+        tax_amount = (tax_brackets[0] * tax_rates[0] +
+                     (tax_brackets[1] - tax_brackets[0]) * tax_rates[1] +
+                     (tax_brackets[2] - tax_brackets[1]) * tax_rates[2] +
+                     (taxable_income - tax_brackets[2]) * tax_rates[3])
+    else:
+        tax_amount = (tax_brackets[0] * tax_rates[0] +
+                     (tax_brackets[1] - tax_brackets[0]) * tax_rates[1] +
+                     (tax_brackets[2] - tax_brackets[1]) * tax_rates[2] +
+                     (tax_brackets[3] - tax_brackets[2]) * tax_rates[3] +
+                     (taxable_income - tax_brackets[3]) * tax_rates[4])
+    
+    return tax_amount
+
+## Example usage:
+monthly_salary = 30000  ## Input: Monthly salary
+tax_amount = calculate_hong_kong_tax_with_exemption(monthly_salary)
+tax_amount
+```
+
+
+
+### 正確結果
+
+月薪 30,000 港元的 Python 結果
+
+```python
+print(calculate_hong_kong_tax(30000))
+## 20760.0
+```
+
+= 20760.0 HKD
+
+實際結果 = 20760.00 HKD
+現在程式碼正確了！
+
+![w:600 bg right:50%](./images/chrome_AszokQKXRZ.png)
+
+
+
+## 系統提示 / 指示 (System prompt / Instructions)
+
+> 靜態上下文描述是指在提示中向 LLM 提供固定的資訊。這些資訊可以包含內容與格式的指示、資料庫結構描述，或任何其他與任務相關的背景資訊。
+
+https://learn.microsoft.com/en-us/ai/playbook/technology-guidance/generative-ai/working-with-llms/prompt-engineering
+
+也就是在使用者提示之前的一個預先提示階段，用來控制使用者提示的結果。
+
+
+
+### 在 `PoE` 建立系統提示機器人
+
+![w:950 center](./images/chrome_NiQ9p0ZVTU.png)
+
+> https://poe.com/create_bot
+
+
+> 對於某些訂閱 `Azure AI` 或其他直接使用 `OpenAI 服務` 的大學 GPT 機器人，它們會提供設定協助提示 (assist prompt) 的選項。
+
+> 了解更多: https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/chatgpt?tabs=python-new
+
+
+
+### 程式碼層級的系統提示
+
+以 `Python` 為例。系統提示可以預先定義，以支援使用者的需求。
+
+```python
+from dotenv import dotenv_values
+import openai
+
+openai.api_key = dotenv_values(".env")["OPEN_AI_APIKEY"]
+
+def gptGen():
+    result = openai.ChatCompletion.create(
+        model="gpt-3.5-turbo",
+        messages=[
+            { "role": "system", "content": "You are a technology media content creator KOL."},
+            { "role": "user", "content": "Help to make a instagram post."},
+        ]
+    )
+    print(result.choices[0].message.content)
+```
+
+
+
+### 系統提示範例
+
+> 數學老師 https://arxiv.org/pdf/2310.13712
+```md
+“You are a professional K12 math teacher helping students answer math questions.
+
+Give students explanations, examples, and analogies 
+about the concept to help them understand.
+You should guide students in an open-ended way.
+Make the answer as precise and succinct as possible.
+```
+
+> 進行輕鬆的對話
+```md
+Let's have a friendly chat about your favorite hobbies.
+```
+
+> 英文文法修正
+```md
+You are an english assistant that helps to
+adjust grammer mistake and enhance the english paragraph.
+Please help to fix all the user input english paragraph.
+```
+
+
+### 提示詞建議
+
+1. 從簡單、短小的提示開始，然後逐步迭代。
+2. 避免模糊的描述與指示。
+3. 傾向使用說明「要做什麼」的指示，而不是「不要做什麼」。
+4. 對任務與期望結果要具體且描述清晰——包括格式、長度、風格、語言等。
+
+> https://huggingface.co/docs/transformers/tasks/prompting##best-practices-of-llm-prompting
+
+
+### 給學生的建議
+（電腦科學任務）
+
+學生不必嘗試產生完整的程式碼，而是可以利用 LLM 產生程式碼解釋、學習新的框架與概念，並建議程式碼可能的改進方向。LLM 也可以產生測試案例範例，並協助釐清對某個解法可能有的疑問。
+
+> 參考: https://arxiv.org/pdf/2402.01687
+
+
+
+## 額外內容
+
+我可以用提示詞來寫提示詞嗎？
+其實可以。
+
+以 Honovich 等人（2022）提出的 24 項 NLP 任務的四分位平均 (interquartile mean) 衡量，APE 在使用 InstructGPT 模型時能超越人類的表現。
+
+> 更多關於 InstructGPT
+https://openai.com/index/instruction-following/
+
+![bg right:45%](./images/chrome_VdV48wtsvN.png)
+![bg w:1200](./images/chrome_lLeEz7Vfzk.png)
+
+
+### 延伸學習
+
+- Prompt Engineering Guide
+https://www.promptingguide.ai/ 
+- Learn Prompting
+https://learnprompting.org/docs/introduction 
+- Claude Docs
+https://docs.anthropic.com/en/docs/build-with-claude/define-success 
+- Azure ai-services
+https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/advanced-prompt-engineering?pivots=programming-language-chat-completions
+- Openai
+https://community.openai.com/t/the-art-of-ai-prompt-crafting-a-comprehensive-guide-for-enthusiasts/495144
+
+
+
+### 更多免費資源
+
+- Hugging Face
+https://huggingface.co/models
+
+- Poe
+https://poe.com/
+
+- Replicate
+https://replicate.com/
+
+
+### 參考資料
+
+1. https://concord.org/newsletter/2012-fall/under-the-hood/
+https://techcrunch.com/2010/03/11/opengl-4-0-comes-out-to-play/
+2. https://www.researchgate.net/figure/Comparison-of-general-graphics-and-WebGL-graphics-processing-approaches_fig1_320511384
+3. https://civitai.com/images/22874510
+4. https://lumaai.notion.site/FAQ-and-Prompt-Guide-Luma-Dream-Machine-9e4ec319320a49bc832b6708e4ae7c46##93b5b6d2ca304693987c75831a05709f
+
+![w:900 center](./images/chrome_i77Oe2EF7l.png)

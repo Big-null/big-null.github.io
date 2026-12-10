@@ -1,0 +1,535 @@
+---
+title: Lecture 2 - 電腦視覺與影片的進階提示詞
+sidebarTitle: Lecture 02 Chinese
+description: 電腦視覺與影片的進階提示詞
+---
+
+ 
+# 圖像生成技術
+
+帶領學生了解創新的圖像生成技術
+
+講課 2 - 電腦視覺與影片的進階提示詞
+
+
+
+## 生成對抗網路 (GAN)
+
+你的提示詞如何被轉換成影像的基本概念。
+
+> GAN 使用乘法整合 (multiplicative integration)，讓區域式的調節更具彈性，因此可視為成功的 StyleGAN 網路的推廣。
+
+https://github.com/dorarad/gansformer
+
+![bg w:100%](https://miro.medium.com/v2/resize:fit:720/format:webp/1*2KczvC4RsNyF6P01nYMlPw.png)
+
+
+### GAN 中發生了什麼
+
+幾個你必須知道的關鍵詞：
+
+- `Noise`（雜訊）：以數學方式產生的 `隨機` 雜訊影像。
+
+- `Generator (CNN)`：以 `Noise` 為輸入產生影像，並輸出 `影像`
+`Convolutional neural network (CNN)`（卷積神經網路）
+
+- `Discriminator (DNN)`：嘗試辨識 `Generator` 產生的影像是否與真實影像相似
+`Deconvolutional Neural Network (DNN)`（反卷積神經網路）
+
+![bg w:100%](https://cdn.ttgtmedia.com/rms/onlineimages/structure_of_a_gan-f.png)
+
+![bg w:100%](https://www.researchgate.net/publication/326012274/figure/fig9/AS:960478171910172@1606007249360/Deconvolution-network-architecture.png)
+
+![bg w:100%](https://www.xenonstack.com/hubfs/generative-adversarial-networks.png)
+
+![bg w:100%](https://www.microsoft.com/en-us/research/uploads/prodnew/2021/04/Figure-8_GAN-blog_high-res-1024x384.jpg)
+
+![w:90%](./images/chrome_8PinsTCm9B.png)
+
+> StackGAN: Text to Photo-realistic https://arxiv.org/pdf/1612.03242
+
+在早期階段，產生的影像會看起來像雜訊
+
+![h:500](https://www.microsoft.com/en-us/research/uploads/prodnew/2021/04/Figure6_GanBlog_high-res-1024x542.jpg)
+
+
+### GAN 流程
+
+簡單來說，GAN 流程利用深度學習方法把雜訊重建為有意義的影像。
+
+例如 
+- `Convolutions Networking (CNN and DNN)`（卷積網路）
+- `Transformer in vision (VIT)`（視覺 Transformer）
+- `Feed forward Dense`（前饋全連接層）
+
+
+
+### 前進到 2022 / 2023
+SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis
+一種用於文字轉影像合成的潛在擴散模型 (latent diffusion model)。它實作了文字編碼器 (text-encoder)，讓模型能針對提示詞產生相關的 `雜訊`，以重建與提示相關的影像。
+
+- `SD`: Stable Diffusion
+- `SDXL`: Stable Diffusion XL
+
+> https://arxiv.org/pdf/2307.01952
+
+
+
+![bg w:100%](https://d1dwq032kyr03c.cloudfront.net/upload/images/20231007/20162522osR0V2lMLW.jpg)
+
+
+
+## 潛在空間 (Latent Space)
+
+<div className="columns">
+
+<div>
+
+> 一種低維空間，用來捕捉輸入資料的本質特徵。
+
+在 `QKV` 結構中，視覺面向的潛在空間指的是特定的特徵或特性，有點類似 `PCA` 方法。
+
+你可以透過顏色、位置、物件、動作等各種面向，建立文字與影像之間的關係。
+
+</div>
+
+<div>
+
+![w:500](https://www.baeldung.com/wp-content/uploads/sites/4/2022/03/image_latent_space-1024x589.png)
+
+</div>
+
+</div>
+
+
+
+
+## 文字轉影像
+
+
+<div className="columns">
+
+<div>
+
+### MMDiT
+
+我們修改後的多模態擴散 Transformer 區塊（MMDiT）的概念視覺化
+
+它運用你輸入的文字，在 Transformer 中進行 `QKV` 學習，以理解 `影像` 與 `文字` 之間的關係特徵。
+
+</div>
+
+<div>
+
+![w:100%](https://images.prismic.io/encord/Zeb7ZeXgT-BdbvKK_image17.png?auto=format,compress)
+
+</div>
+
+</div>
+
+
+### 多模態生成的系統含義
+
+![w:1200](https://miro.medium.com/v2/resize:fit:720/format:webp/1*MIN6ugtDS5Sfzc1JWTKS_g.png)
+
+> https://arxiv.org/pdf/2312.14385
+
+
+1. 你的 `prompt` 會先由 `text-encoder` 處理，產生 `雜訊影像`。
+2. `雜訊` 影像會由 SD 模型多次使用 `Denoising U-Net` 重建為真實影像，而該網路由類似 `GAN` 的 `encoder` 與 `decoder` 網路組成。
+3. `Latent Space`（潛在空間）儲存所有文字與影像特徵，協助模型根據輸入提示產生相關的 `雜訊`。
+4. `SD 模型` 已在大量帶有提示的標註影像上預先訓練，使它們能理解文字與影像雜訊特徵之間的關係。
+
+
+## Stable Diffusion 雜訊視覺化示範
+
+- 了解 Stable Diffusion 如何把你的文字提示轉換成影像
+https://poloclub.github.io/diffusion-explainer/
+https://arxiv.org/pdf/2305.03509
+
+- Stable Diffusion 如何運作？
+https://stable-diffusion-art.com/how-stable-diffusion-work/
+
+
+
+## 設定相關術語
+
+理解這些基本術語有助你掌握 `text-to-media` 的基礎，即使某些語法或工具可能已被棄用，或未必適合你用所選工具完成最終作業。
+
+### 生成設定 
+
+- `CFG scale (guidance scale)`：  
+相當於 `Temperature`（溫度），數值越高表示越貼近你的提示詞。
+（可以想像成「創造力」的控制）
+
+- `Sampler`（取樣器）：  
+產生 `雜訊` 影像的 `方法`。請參考你所選的模型。
+
+- `Steps (Epoch)`（步數）：  
+產生 `雜訊` 影像會經過多少步，請參考 `第 10 頁` 的 epoch。
+
+- `Seed`（種子）：  
+固定的隨機數字，讓你得到相同的結果。
+
+- `CLIP Skip`：  
+Contrastive Language-Image Pre-training（對比式語言—影像預訓練），用來把你的提示詞轉換成雜訊向量。
+`CLIP Skip` 讓你可以跳過數層 `text-encoding`，以避免 `SD` 中的 `overfitting`（過擬合）。
+（也就是：你希望文字模型有多準確）
+
+- `Prompt`（提示詞）：  
+你輸入的提示詞，用來產生想要的影像／影片
+
+- `Negative Prompt`（負向提示詞）：  
+你輸入的負向提示詞，用來避免模型產生這些不想要的項目。（例如壞掉的手、NSFW、兩個頭……）
+
+- `Embeddings`（嵌入）：  
+一組預設的 `Prompt`，也就是針對特定提示文字的腳本化文字嵌入。可以腳本化為 `Negative prompt` 或 `Positive prompt`
+
+
+### 詞元權重 (Token Weighting)：`Prompt Emphasis` 
+- 增加關注度：`( )` , `(( ))`, `(token:n.n)`
+- 降低關注度：`[]`, `[[ ]]`
+
+有助於調整目標提示文字的影響力。
+
+例如 `boy, (big head: 1.5), sunny day`
+這條提示中 `big head` 的影響會被放大到 1.5 倍。
+
+
+### `lora`
+低秩調適 (Low-Rank Adaptation, LoRA) 是一種技術，用來加入參數，並把未見過的微調資料整合到既有模型中。
+
+LORA 的應用：
+
+- 讓 `SD model` 產生未見過的角色（例如 Eren Yeager）。
+- 為產生的模型加入各種 `風格`（例如手繪、卡通風格）。
+- 透過加入 `細節` 或進行 `調整` 來強化模型。
+
+
+## 影像／影片面向的提示
+
+以下是視覺面向提示的 5 個重點。
+
+1. `camera`（鏡頭）
+2. `environment`（環境）
+3. `objective`（主體）
+4. `animations`（動態）
+5. `effects`（效果）
+
+它們可以整合到 `style`（風格）/ `medium`（媒材）/ `color & lighting`（色彩與光線）/ `composition`（構圖）
+
+> !! 這些只是建議的面向，並非嚴格規則。 !!
+
+
+
+### 1. 提供鏡頭面向
+
+1. 鏡頭起點
+2. 角度
+3. 變焦
+4. 使用的鏡頭
+5. 品牌
+6. ISO
+7. 構圖
+8. 導演風格
+
+#### 1. 鏡頭起點
+低角度貼地、仰角、平視
+
+#### 2. 角度
+動態角度、大範圍俯視鏡頭、親密特寫、45 度角
+
+#### 3. 變焦
+緩慢推近、收緊焦點、細膩情緒
+
+#### 4. 使用的鏡頭
+廣角鏡頭、遼闊風景、前景特寫動作
+
+#### 5. 品牌
+Canon EOS R5、清晰銳利、動態範圍、光影細節
+
+#### 6. ISO
+低光、ISO 3200、情緒化、氛圍感、顆粒、雜訊
+
+#### 7. 構圖
+三分法、平衡、視覺吸引
+
+#### 8. 導演風格
+Quentin Tarantino、長鏡頭、穩定運鏡、快速剪接、張力、緊迫感
+
+
+### 2. 提供環境面向
+
+1. 地點
+2. 天氣
+3. 其他物件
+4. 建築
+5. 時間背景
+6. 特定目標
+
+#### 1. 地點
+都市場景、森林、海灘、山頂
+
+#### 2. 天氣
+陰天、下雨、晴天、有霧、暴風雨
+
+#### 3. 其他物件
+車輛、樹木、動物、家具、道具
+
+#### 4. 建築
+摩天大樓、小屋、倉庫、歷史地標
+
+#### 5. 時間背景
+黃昏、黎明、正午、午夜、黃金時刻
+
+#### 6. 特定目標
+主角、車輛、物件、風景、人群
+
+
+### 3. 提供主體面向
+
+1. 你的主要角色
+2. 造型
+3. 裝備
+4. 面部表情
+5. 手腳動作
+6. 眼神方向
+7. 情緒
+8. 正在看什麼
+
+#### 1. 你的主要角色
+英雄、反派、小孩、長者、陌生人、男孩
+
+#### 2. 造型
+休閒、正式、粗獷、復古、未來感
+
+#### 3. 裝備
+武器、工具、配件、小裝置、道具
+
+#### 4. 面部表情
+微笑、皺眉、苦臉、驚訝、堅定
+
+#### 5. 手腳動作
+緩慢行走、衝刺、手勢、坐立不安、站姿
+
+#### 6. 眼神方向
+直視、側眼、向下看、掃視、專注
+
+#### 7. 情緒
+喜悅、恐懼、憤怒、悲傷、困惑
+
+#### 8. 正在看什麼
+另一個角色、遠處的物件、鏡子、鏡頭、地平線
+
+
+### 3.1 為角色寫提示
+
+1. 性別（男孩／女孩／其他）
+2. 階層
+3. 臉部
+4. 頭部／頭髮
+5. 衣著
+6. 手／手臂／腳的位置
+7. 姿勢
+8. 風格
+9. 參考
+
+#### 1. 性別
+boy, girl, non-binary, androgynous（男孩、女孩、非二元、中性）
+
+#### 2. 階層
+upper class, middle class, working class, royalty, street（上層階級、中產、工人階級、皇室、街頭）
+
+#### 3. 臉部
+sharp features, soft features, round face, angular, expressive（輪廓銳利、輪廓柔和、圓臉、稜角分明、表情豐富）
+
+#### 4. 頭部／頭髮
+short hair, long hair, messy, styled, hat, headpiece（短髮、長髮、凌亂、造型、帽子、頭飾）
+
+#### 5. 衣著
+suit, dress, casual clothes, uniform, accessories（西裝、洋裝、休閒服、制服、配件）
+
+#### 6. 手／手臂／腳的位置
+crossed arms, hands in pockets, outstretched arms, standing, sitting, bent knees（抱臂、手插口袋、張開雙臂、站立、坐下、屈膝）
+
+#### 7. 姿勢
+confident, relaxed, tense, dynamic, casual（自信、放鬆、緊張、動感、隨性）
+
+#### 8. 風格
+modern, vintage, futuristic, bohemian, minimalist, Japanese comics, Pixar Animation, Kyoto Animation, Lascaux（現代、復古、未來感、波希米亞、極簡、日本漫畫、Pixar 動畫、京都動畫、拉斯科壁畫）
+
+#### 9. 參考
+fashion magazines, movie characters, historical figures, cultural icons, art styles（時尚雜誌、電影角色、歷史人物、文化偶像、藝術風格）
+
+
+### 4. 提供動態面向
+
+1. 場景中什麼在動？
+2. 主／次角色如何移動？
+3. 鏡頭周圍是否有星塵／魔法／霧／物件出現？
+4. 是否有任何變形發生？
+
+#### 1. 場景中什麼在動？
+車輛、樹葉、水、動物、影子
+
+#### 2. 主／次角色如何移動？
+走路、奔跑、漂浮、跳舞、爬行
+
+#### 3. 鏡頭周圍是否有任何發生？
+閃光、薄霧、螢火蟲、發光、漂浮碎片
+
+#### 4. 是否有任何變形發生？
+形變、漸變、成長、縮小、融合
+
+
+### 5. 提供效果面向（影片用）
+
+1. 鏡頭如何表現？
+2. 是否跟隨主要角色？
+3. 固定鏡頭？
+4. 從推近到拉遠？
+5. 高角度？
+6. 兩個不同的鏡頭？
+
+#### 1. 鏡頭如何表現
+平移、跟拍、俯仰、穩定、手持
+
+#### 2. 跟隨主要角色
+跟拍鏡頭、過肩鏡頭、並行、環繞
+
+#### 3. 固定鏡頭
+靜止、鎖定、腳架固定、穩定畫面
+
+#### 4. 從推近到拉遠？
+滑動變焦 (dolly zoom)、逐漸拉遠、快速推近、反向變焦
+
+#### 5. 高角度？
+鳥瞰視角、俯視鏡頭、高位俯拍、向下角度
+
+#### 6. 兩個不同的鏡頭？
+雙重視角、分割畫面、交叉剪接、交替角度
+
+
+## 影像／圖像提示 🛕
+
+猜猜用了什麼提示詞？
+- 白色月亮？
+- 女孩提著燈籠和劍？
+- 美國的夜晚街道？
+- 走向巨大的巨人？
+- 綠色光？
+- 鏡頭中央？
+- 緩緩朝向？
+- 還有更多？
+
+>  參考: https://civitai.com/images/22874510
+
+![w:500 bg right:33%](./images/chrome_a8zKpwL8nX.png)
+
+
+Atmospheric slow-motion video of a desolate cityscape, capturing the girl with a backpack,
+magic green lantern, and toy sword.
+The camera pans from a darkened street toward the haunting silhouette of Slenderman on the horizon.
+Dim moonlight filters through clouds,
+enhancing a chilling, suspenseful ambiance, evoking fear and wonder.
+
+
+![w:500 bg right:33%](./images/chrome_a8zKpwL8nX.png)
+
+
+
+### 讓我們拆解這條提示 🚖
+
+鏡頭運動：
+- Atmospheric slow-motion video of a desolate cityscape（荒涼城市景觀的氛圍慢動作影片）
+
+鏡頭動作：
+- capturing the girl with a backpack, magic green lantern, and toy sword.（捕捉背著背包、手持魔法綠燈籠與玩具劍的女孩）
+
+物件特徵：
+- girl with a backpack, magic green lantern, and toy sword.（背著背包、手持魔法綠燈籠與玩具劍的女孩）
+
+氛圍與鏡頭運動描述：
+- The camera pans from a darkened street toward the haunting silhouette of Slenderman on the horizon.（鏡頭從昏暗的街道平移，朝地平線上 Slenderman 令人不安的剪影推進）
+
+場景背景與地點描述：
+- Dim moonlight filters through clouds, enhancing a chilling, suspenseful ambiance, evoking fear and wonder.（微弱月光穿透雲層，強化令人發冷、懸疑的氛圍，喚起恐懼與驚奇）
+
+這僅是文字轉影片的參考，你可以依需求調整或移除必要的部分。
+
+![bg](https://lumaai.notion.site/image/https%3A%2F%2Fprod-files-secure.s3.us-west-2.amazonaws.com%2F14931503-c633-4879-a790-4e40eb4d9429%2F9d243a5d-bd30-42a9-9d8b-183e0b02e683%2FQY_N-dNp.jpg?table=block&id=c26a15fe-fa20-4e1c-8139-430f62d4b4aa&spaceId=14931503-c633-4879-a790-4e40eb4d9429&width=2000&userId=&cache=v2)
+
+
+
+## 影像／圖像範例 🌄
+
+-movie stills of bladerunner 2049, skyscrapers advertisements on buildings tv, sci-fi film, Dynamic pose, photograph taken by Michael Bay on a CANON EOS C500 MARK II, f/22, Shutter Speed 1/ 1000, ISO 1000, 55mm lens, low lighting, cinematic scene, fx, HDR, epic composition, cinematic photo, hyper - realistic, hyper - detailed, cinematic lighting, particle effects, action photography, hyper realistic, 8k resolution, unreal engine, photorealistic masterpiece, smooth, real photography, full hd, Megapixel, Pro Photo RGB, VR, Good, Massive, Half rear Lighting, Backlight, Incandescent, Optical Fiber, Moody Lighting, Studio Lighting, Soft Lighting, Volumetric, Conte - Jour, Beautiful Lighting, Accent Lighting, Screen, Ray Tracing Global Illumination, Optics, Scattering, Glowing, Shadows, Rough, Shimmering, Ray Tracing Reflections, Lumen Reflections, Screen Space Reflections, Diffraction Grading, Chromatic Aberration, GB Displacement, Scan Lines, Ray Traced, Ray Tracing Ambient Occlusi on, Anti - Aliasing, FKAA, TXAA, RTX, SSAO, Shaders, OpenGL - Shaders, GLSL - Shaders, Post Processing...
+
+### 讓我們拆解這條提示 🌄
+
+鏡頭風格：
+- photograph taken by Michael Bay on a CANON EOS C500 MARK II, f/22, Shutter Speed 1/ 1000, ISO 1000, 55mm lens, low lighting, cinematic scene, fx, HDR, epic composition, cinematic photo, hyper - realistic, hyper - detailed, cinematic lighting, particle effects, action photography, hyper realistic, 8k resolution, unreal engine, photorealistic masterpiece, smooth, real photography, full hd, Megapixel, Pro Photo RGB, VR, Good, Massive（以 CANON EOS C500 MARK II 由 Michael Bay 拍攝、電影感場景等）
+
+氛圍：
+- movie stills of bladerunner 2049, skyscrapers advertisements on buildings（《銀翼殺手 2049》的電影劇照、建築物上的摩天大樓廣告）
+
+光線描述：
+- Beautiful Lighting, Accent Lighting, Screen, Ray Tracing Global Illumination, Optics, Scattering, Glowing, Shadows, Rough, Shimmering, Ray Tracing Reflections, Lumen Reflections, Screen Space Reflections, Diffraction Grading, Chromatic Aberration, GB Displacement, Scan Lines, Ray Traced, Ray Tracing Ambient Occlusi
+
+流程描述：
+- Anti - Aliasing, FKAA, TXAA, RTX, SSAO, Shaders, OpenGL - Shaders, GLSL - Shaders, Post Processing, Post - Production, Cell Shading, Tone Mapping, CGI, VFX, SFX
+
+1. 這些 `text-to-media` 結構只是建議格式，並不代表你必須嚴格遵守這些規則與方法。有時讓模型自行創造風格，也是不錯的參考。
+
+2. 多看其他人創作的內容，了解如何組織這些文字。
+
+
+## 額外內容 
+
+### GPT 產生影片／影像提示
+
+Q. 我可以請 GPT 產生影片／影像提示嗎？
+A. 可以，你可以透過系統提示告訴 GPT 這樣做。
+
+- SDPromptGenerator
+https://github.com/techvishnu/SDPromptGenerator
+
+
+### CLIP Interrogator
+
+Q. 我可以從影像反推提示文字嗎？ 
+A. 可以，`CLIP Interrogator` 這項技術可以把影像反向轉成提示詞。
+
+- 示範：
+https://huggingface.co/spaces/pharmapsychotic/CLIP-Interrogator
+
+- 有趣的論文（Image Captioners Sometimes Tell More Than Images They See）
+https://arxiv.org/pdf/2305.02932
+
+
+### Stable Diffusion web UI
+
+Q. 我可以自行架設 Stable Diffusion 模型嗎？
+A. 可以，你可以用合適的軟體自行建立／修改／架設自己的文字轉影像／文字轉影片服務。
+
+- AUTOMATIC1111 SD webui
+https://github.com/AUTOMATIC1111/stable-diffusion-webui
+
+- ComfyUI
+https://github.com/comfyanonymous/ComfyUI
+
+
+
+### 試試更多應用
+
+- viggle
+https://viggle.ai/home
+
+- tripo3d
+https://www.tripo3d.ai/
+
+- vidnoz
+https://www.vidnoz.com/
+
+- leonardo
+https://app.leonardo.ai/

@@ -4,7 +4,9 @@
   "pages": [
     "index",
     "./lecture-01/lecture-01",
+    "./lecture-01/lecture-01-chinese",
     "./lecture-02/lecture-02",
+    "./lecture-02/lecture-02-chinese",
     "..."
   ]
 }

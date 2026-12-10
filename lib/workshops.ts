@@ -1,4 +1,4 @@
-import type { Node } from 'fumadocs-core/page-tree'
+import type { Item, Node } from 'fumadocs-core/page-tree'
 import { source } from './source'
 
 export type WorkshopFactIcon = 'level' | 'audience' | 'language' | 'pages'
@@ -21,6 +21,8 @@ export interface WorkshopLink {
 export interface Workshop {
   /** Shown above the title. */
   eyebrow: string
+  /** Short name, used where the full title would not fit (hero filters). */
+  shortTitle: string
   title: string
   /** Title in the workshop's own language, when it has one. */
   nativeTitle?: string
@@ -43,6 +45,7 @@ export const siteRepoUrl = 'https://github.com/Big-null/big-null.github.io'
 export const workshops: Workshop[] = [
   {
     eyebrow: 'Life Is Possible Workshop',
+    shortTitle: 'Life Is Possible',
     title: 'Build and deploy a progressive web app',
     nativeTitle: '生命教育 手機程式工作坊',
     summary:
@@ -81,6 +84,7 @@ export const workshops: Workshop[] = [
   },
   {
     eyebrow: 'Generative AI',
+    shortTitle: 'Generative AI',
     title: 'Techniques for Graphics Generation',
     summary:
       'Prompt large language models for text-to-video and text-to-code, and learn to write prompts the way a prompting engineer does.',
@@ -98,7 +102,13 @@ export const workshops: Workshop[] = [
         value: 'Advanced computer users curious about prompting',
       },
     ],
-    links: [],
+    links: [
+      {
+        label: '中文版',
+        url: '/genAI/lecture-01/lecture-01-chinese',
+        lang: 'zh-Hant',
+      },
+    ],
   },
 ]
 
@@ -124,4 +134,44 @@ export function getWorkshopPageCount(workshop: Workshop): number {
 /** Number of published pages across every workshop. */
 export function getTotalPageCount(): number {
   return workshops.reduce((total, workshop) => total + getWorkshopPageCount(workshop), 0)
+}
+
+export interface QuickLink {
+  /** Sidebar label, so the link reads the same as the docs tree. */
+  name: string
+  url: string
+}
+
+function visitPages(nodes: Node[], callback: (page: Item) => void) {
+  for (const node of nodes) {
+    if (node.type === 'page') {
+      callback(node)
+    } else if (node.type === 'folder') {
+      if (node.index) callback(node.index)
+      visitPages(node.children, callback)
+    }
+  }
+}
+
+/**
+ * First pages of a workshop, in reading order. Translated duplicates are
+ * skipped because the workshop card already links to them.
+ */
+export function getWorkshopQuickLinks(workshop: Workshop, limit = 2): QuickLink[] {
+  const translated = new Set(workshop.links.map((link) => link.url))
+  const quickLinks: QuickLink[] = []
+
+  visitPages(source.pageTree.children, (page) => {
+    const inWorkshop =
+      page.url === workshop.baseUrl || page.url.startsWith(`${workshop.baseUrl}/`)
+
+    if (!inWorkshop || translated.has(page.url) || quickLinks.length >= limit) return
+
+    quickLinks.push({
+      name: typeof page.name === 'string' ? page.name : page.url,
+      url: page.url,
+    })
+  })
+
+  return quickLinks
 }
