@@ -1,0 +1,34 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/0ojb_wtbnohy0.js"
+3:"/_next/static/chunks/1kp5ou-8eonap.js"
+4:I[17751,["$2","$3"],"RootProvider"]
+5:I[39756,["$2","$3"],"default"]
+6:I[37457,["$2","$3"],"default"]
+7:"/_next/static/chunks/42rcj8aw6uf4x.js"
+8:"/_next/static/chunks/3bmaohw00apye.js"
+9:"/_next/static/chunks/2fwdfw-uge2wq.js"
+a:I[64345,["$2","$3","$7","$8","$9"],"HomeLayout"]
+b:I[5500,["$2","$3","$7","$8","$9"],"Image"]
+c:I[22016,["$2","$3","$7","$8","$9"],""]
+13:I[97367,["$2","$3"],"OutletBoundary"]
+14:"$Sreact.suspense"
+17:"ViewportBoundary"
+18:I[97367,["$2","$3"],"$17"]
+19:"MetadataBoundary"
+1a:I[97367,["$2","$3"],"$19"]
+1b:I[27201,["$2","$3"],"IconMark"]
+:HL["/_next/static/chunks/3jym2xk9oqj8i.css","style"]
+e:X
+11:X
+11:C
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","$La",null,{"nav":"$0:t:t:d:r:props:children:1:props:children:props:children:props:children:props:notFound:0:props:nav","links":"$0:t:t:d:r:props:children:1:props:children:props:children:props:children:props:notFound:0:props:links","githubUrl":"https://github.com/Big-null/big-null.github.io","children":[["$","div",null,{"className":"mx-auto w-full max-w-4xl flex-1 px-6 py-12","children":[["$","h1",null,{"className":"mb-3 text-3xl font-semibold","children":"Page not found"}],["$","$Lc",null,{"href":"/","className":"text-fd-primary underline","children":"Back to Big Null"}]]}],["$","footer",null,{"className":"border-t px-6 py-6 text-center text-sm text-fd-muted-foreground","children":["Copyright © ",2026," Big null"]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/42rcj8aw6uf4x.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3bmaohw00apye.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/2fwdfw-uge2wq.js","async":true}]],["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":"$@16","v":null,"s":"$e"}}]]
+f:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@10","v":"$11","s":"$e"},"c":"$Q12"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3jym2xk9oqj8i.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/0ojb_wtbnohy0.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/1kp5ou-8eonap.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"className":"flex min-h-screen flex-col","children":["$","$L4",null,{"search":{"options":{"type":"static","api":"/search-index.json"}},"children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[["$","$La",null,{"nav":{"title":[["$","$Lb",null,{"src":"/logo.png","alt":"","width":35,"height":35}],["$","span",null,{"children":"Big Null"}]],"url":"/"},"links":[{"text":"Life Is Possible Workshop","url":"/lifeIsPossible/overall"},{"text":"Generative AI","url":"/genAI"}],"githubUrl":"https://github.com/Big-null/big-null.github.io","children":[["$","div",null,{"className":"mx-auto w-full max-w-4xl flex-1 px-6 py-12","children":[["$","h1",null,{"className":"mb-3 text-3xl font-semibold","children":"Page not found"}],["$","$Lc",null,{"href":"/","className":"text-fd-primary underline","children":"Back to Big Null"}]]}],["$","footer",null,{"className":"border-t px-6 py-6 text-center text-sm text-fd-muted-foreground","children":["Copyright © ",2026," Big null"]}]]}],[]]}]}]}]}]]}],"p":"$@d","v":null,"s":"$e"},"c":"$Qf"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L18",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Big Null"}],["$","meta","1",{"name":"description","content":"Big Null"}],["$","link","2",{"rel":"icon","href":"/logo.png"}],["$","$L1b","3",{}]]}]}],null]}],null]}],"p":"$@1c","v":null,"s":"$e"}},"u":"$@1d","b":"m0dsJWaoIOlKJLTwB6ir2"}
+15:null
+e:300
+1d:true
+e:C
+10:"$undefined"
+d:"$undefined"
+1c:"$undefined"
+16:"$undefined"
