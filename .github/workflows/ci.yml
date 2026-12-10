@@ -2,7 +2,7 @@ name: ci website
 
 on:
   push:
-    branches: "main"
+    branches: 'main'
 
 jobs:
   build:
@@ -10,14 +10,20 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v2
-      - name: Install modules with yarn
-        run: yarn
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Enable Yarn
+        run: corepack enable yarn
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
       - name: Build and export site
         run: yarn build
       - name: Add .nojekyll file
         run: touch ./out/.nojekyll
-      - name: Deploy websitr to branch
+      - name: Deploy to GitHub Pages
         uses: JamesIves/github-pages-deploy-action@v4
         with:
+          branch: gh-pages
           folder: out

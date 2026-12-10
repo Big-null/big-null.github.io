@@ -1,4 +1,5 @@
 ---
+sidebarTitle: Lecture 05 Chinese
 marp: true
 class: invert
 footer: 'Life is Possible - Apps workshop'

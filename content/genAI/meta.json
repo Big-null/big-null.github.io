@@ -1,0 +1,10 @@
+{
+  "title": "Generative AI",
+  "root": true,
+  "pages": [
+    "index",
+    "./lecture-01/lecture-01",
+    "./lecture-02/lecture-02",
+    "..."
+  ]
+}
