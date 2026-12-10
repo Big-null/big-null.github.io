@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/3jym2xk9oqj8i.css","style"]
+:HL["/_next/static/chunks/1yjrnzzg0t26d.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"c","k":"lifeIsPossible/Lecture/lecture-03/lecture-03","s":["search-index.json"]},"h":131168,"c":"$Q2"}]]
-0:{"b":"m0dsJWaoIOlKJLTwB6ir2","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"ndnr6jQNir8cIfmHDxjZJ","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
