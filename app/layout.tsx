@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { RootProvider } from 'fumadocs-ui/provider/next'
-import { siteName, siteUrl } from '@/lib/site'
+import { siteDescription, siteName, siteUrl } from '@/lib/site'
 import './global.css'
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     default: siteName,
     template: `%s | ${siteName}`,
   },
-  description: siteName,
+  description: siteDescription,
   icons: { icon: '/logo.png' },
 }
 

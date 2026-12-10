@@ -12,9 +12,13 @@ export const layoutOptions: BaseLayoutProps = {
     ),
     url: '/',
   },
+  githubUrl: 'https://github.com/Big-null/big-null.github.io',
+}
+
+export const homeLayoutOptions: BaseLayoutProps = {
+  ...layoutOptions,
   links: [
     { text: 'Life Is Possible Workshop', url: '/lifeIsPossible/overall' },
     { text: 'Generative AI', url: '/genAI' },
   ],
-  githubUrl: 'https://github.com/Big-null/big-null.github.io',
 }
